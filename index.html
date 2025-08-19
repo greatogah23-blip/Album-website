@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Album Release - Great</title>
+  <style>
+    :root {
+      --gold: #ffd700;
+      --dark-bg: rgba(0, 0, 0, 0.75);
+      --transition: all 0.4s ease-in-out;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: url('9ffd708d-1833-422e-8254-7ca65cc552e9-thumbnail.webp') no-repeat center center fixed;
+      background-size: cover;
+      color: black;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    header {
+      background: rgba(0,0,0,0.8);
+      padding: 2rem;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      color: var(--gold);
+      text-shadow: 0 0 25px var(--gold);
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    /* Story Section with Artist Photo beside text */
+    .story {
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: var(--dark-bg);
+      border-radius: 20px;
+      box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .story h2 {
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .story p {
+      line-height: 1.7;
+      font-size: 1.1rem;
+    }
+
+    .story img {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 5px solid var(--gold);
+      box-shadow: 0 0 25px var(--gold);
+      object-fit: cover;
+    }
+
+    /* Songs Section with Album Cover beside */
+    .songs {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background: var(--dark-bg);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .song {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .song img {
+      max-width: 250px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px var(--gold);
+    }
+
+    .song-info {
+      flex: 1;
+    }
+
+    .song-info h2 {
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .song-info p {
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .lyrics {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-height: 200px;
+      overflow-y: auto;
+      box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.2);
+      color: black;
+    }
+
+    audio {
+      width: 100%;
+      max-width: 400px;
+      margin: 1rem 0;
+      display: block;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      background-color: black;
+      color: yellow;
+    }
+
+    audio::-webkit-media-controls-panel {
+      background-color: black;
+      color: yellow;
+    }
+
+    audio::-webkit-media-controls-play-button,
+    audio::-webkit-media-controls-current-time-display,
+    audio::-webkit-media-controls-time-remaining-display,
+    audio::-webkit-media-controls-timeline,
+    audio::-webkit-media-controls-volume-slider {
+      color: yellow;
+    }
+
+    .download-btn a {
+      text-decoration: none;
+      background: var(--gold);
+      color: black;
+      padding: 0.8rem 2rem;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: var(--transition);
+      box-shadow: 0 0 15px var(--gold);
+    }
+
+    .download-btn a:hover {
+      background: #ffcc33;
+      box-shadow: 0 0 25px var(--gold);
+      transform: scale(1.05);
+    }
+
+    .contact {
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: var(--dark-bg);
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .contact h2 {
+      color: var(--gold);
+      margin-bottom: 1rem;
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+    }
+
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact input, .contact textarea {
+      padding: 0.8rem;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      color: yellow;
+      font-size: 1rem;
+    }
+
+    .contact button {
+      background: var(--gold);
+      color: black;
+      padding: 0.8rem 2rem;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: var(--transition);
+      box-shadow: 0 0 15px var(--gold);
+      border: none;
+      cursor: pointer;
+    }
+
+    .contact button:hover {
+      background: black;
+      box-shadow: 0 0 25px var(--gold);
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: rgba(0,0,0,0.6);
+      padding: 1.5rem;
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 1rem;
+      color: black;
+      font-family: 'Poppins', sans-serif;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>Golden Silence - Album Release</h1>
+  </header>
+
+  <section class="story">
+    <img src="sources/profilepic.png" alt="Artist Photo">
+    <div>
+      <h2>The Journey of Aurelius</h2>
+      <p>
+        Aurelius, a made-up visionary artist, began his journey in the small corners of an old city, where anime worlds inspired his dreams. With determination, he transformed every struggle into lyrics and melodies that resonate with Gen Z teens. His songs mix cosmic energy with emotional storytelling, like an anime opening that fires up your spirit. "Golden Silence" marks his reflective side, while "Mind Over Power" is his battle anthem of resilience.
+      </p>
+    </div>
+  </section>
+
+  <section class="songs">
+    <div class="song">
+      <img src="sources/album-image.webp" alt="Album Cover">
+      <div class="song-info">
+        <h2>The Golden Silence</h2>
+        <p>A soothing journey into peace, silence, and reflection, like an anime scene under golden skies.</p>
+        <audio controls>
+          <source src="sources/my song.mp4" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <div class="download-btn">
+          <a href="sources/my song.mp4" download>⬇ Download</a>
+        </div>
+        <div class="lyrics">
+          <h3>Lyrics</h3>
+          <p>
+            In the golden silence, I hear the stars above...<br>
+            Whispering stories, of loss and love...<br>
+            Through the quiet night, my heart will roam,<br>
+            Finding peace in shadows, I call it home.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="song">
+      <img src="sources/album2.webp" alt="Album Cover">
+      <div class="song-info">
+        <h2>Blessed</h2>
+        <p>An inspiring anthem of resilience and strength, like an anime hero pushing past limits in the final battle.</p>
+        <audio controls>
+          <source src="sources/my-song2.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+        <div class="download-btn">
+          <a href="sources/my-song2.mp3" download>⬇ Download</a>
+        </div>
+        <div class="lyrics">
+          <h3>Lyrics</h3>
+          <p>
+            Stand tall, break the chains, ignite the flame...<br>
+            Mind over power, remember the name...<br>
+            Through the storm I rise, my spirit untamed,<br>
+            The final strike lands, destiny reclaimed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <h2>Contact the Artist</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Great. All rights reserved.</p>
+  </footer>
+</body>
+</html>
